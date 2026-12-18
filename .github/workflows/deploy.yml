@@ -29,9 +29,11 @@ jobs:
       - name: Compute base path
         id: base
         run: |
+          REPO_NAME="$(echo '${{ github.event.repository.name }}' | tr '[:upper:]' '[:lower:]')"
+          OWNER_SITE="$(echo '${{ github.repository_owner }}.github.io' | tr '[:upper:]' '[:lower:]')"
           if [ -n "${{ vars.BASE_PATH }}" ]; then
             echo "path=${{ vars.BASE_PATH }}" >> "$GITHUB_OUTPUT"
-          elif [ "${{ github.event.repository.name }}" = "${{ github.repository_owner }}.github.io" ]; then
+          elif [ "$REPO_NAME" = "$OWNER_SITE" ]; then
             echo "path=" >> "$GITHUB_OUTPUT"
           else
             echo "path=/${{ github.event.repository.name }}" >> "$GITHUB_OUTPUT"
