@@ -19,6 +19,12 @@ export type ProjectMedia =
       poster?: string;
       alt: string;
       caption?: string;
+    }
+  | {
+      type: "embed";
+      src: string;
+      title: string;
+      caption?: string;
     };
 
 export type ProjectSection = {
@@ -645,7 +651,13 @@ cmake .. && make
     category: "Graphics",
     ai: false,
     tech: ["Unreal Engine 5", "Niagara", "PCG", "Landscape", "Mixamo"],
-    links: [],
+    links: [
+      {
+        label: "Demo video",
+        href: "https://drive.google.com/file/d/1gCwJ3xiy1z_K_O9CSTNdmoMc09JFA78m/view?usp=sharing",
+        kind: "demo",
+      },
+    ],
     cover: {
       type: "image",
       src: "/projects/ue5-animation-practical/poster.jpg",
@@ -653,10 +665,9 @@ cmake .. && make
     },
     media: [
       {
-        type: "video",
-        src: "/projects/ue5-animation-practical/demo.mp4",
-        poster: "/projects/ue5-animation-practical/poster.jpg",
-        alt: "Screen recording of the Unreal Engine 5 animation practical scene",
+        type: "embed",
+        src: "https://drive.google.com/file/d/1gCwJ3xiy1z_K_O9CSTNdmoMc09JFA78m/preview",
+        title: "UE5 Animation Practical demo video",
         caption: "End-semester practical submission (2-hour build)",
       },
     ],

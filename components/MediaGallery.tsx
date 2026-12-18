@@ -36,6 +36,23 @@ export function MediaGallery({ media }: { media: ProjectMedia[] }) {
     <>
       <div className="media-grid">
         {media.map((item, index) => {
+          if (item.type === "embed") {
+            return (
+              <figure className="media-item media-item--video" key={item.src}>
+                <div className="media-embed">
+                  <iframe
+                    src={item.src}
+                    title={item.title}
+                    allow="autoplay; fullscreen"
+                    allowFullScreen
+                    loading="lazy"
+                  />
+                </div>
+                {item.caption ? <figcaption>{item.caption}</figcaption> : null}
+              </figure>
+            );
+          }
+
           if (item.type === "video") {
             return (
               <figure className="media-item media-item--video" key={item.src}>
