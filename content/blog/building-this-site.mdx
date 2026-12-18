@@ -1,0 +1,36 @@
+---
+title: "Building this site"
+description: "How this portfolio is put together: Next.js, a dark palette generated from theme.json, project case studies, and a static export for GitHub Pages."
+date: "2026-10-25"
+tags: ["meta", "nextjs", "design"]
+cover: "/blog/building-this-site/cover.webp"
+coverAlt: "Path-traced procedural city used as the cover image for this post"
+---
+
+This site is a place to keep the projects, the process, and the parts that do not fit in a resume. It is built with Next.js 15, React 19, and TypeScript, and it exports to plain static files so it can live on GitHub Pages.
+
+The landing page is deliberately small: a name, a short description, and four links. The rest of the site is where the detail lives.
+
+## Content is data
+
+The resume content lives in `data/resume.ts`. Project pages are driven by `data/projects.ts`, which keeps the copy, technology tags, links, media, and per-project sections together. Components do not hard-code project text.
+
+That makes the project pages easy to extend without turning a page component into a pile of conditionals. Adding a project means adding one object and, if it has media, a folder under `public/projects/`.
+
+## A palette, not a pile of colors
+
+The visual system comes from `theme.json`: a dark caelestia palette with `#0a0f0f` as the background and `#9bd0cc` as the primary accent. The CSS variables in `app/globals.css` map those tokens directly, including the terminal colors used for code and technical labels.
+
+The goal is a site that feels like a graphics tool: dark surfaces, thin outlines, generous type, and images that are allowed to take up space.
+
+## Static by default
+
+The site is configured with `output: "export"`, `trailingSlash: true`, and unoptimized images. That keeps every route pre-rendered and means there is no server to maintain.
+
+The contact form follows the same constraint. It builds a `mailto:` link with the message filled in, so it works on a static host without an API key or a backend.
+
+## What comes next
+
+The first pass covers the three graphics projects in depth, plus the systems and AI projects alongside them. The blog starts with this post and will grow as I write up techniques, experiments, and things I broke along the way.
+
+If you want to talk about rendering, shaders, or a project, the contact page is the place to start.
